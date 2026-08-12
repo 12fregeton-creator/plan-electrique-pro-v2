@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Électrique Pro</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+margin:0;
+padding:20px;
+background:#111827;
+color:white;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+}
+
+.card{
+background:#1f2937;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+}
+
+input,select,button{
+width:100%;
+padding:12px;
+margin-top:10px;
+margin-bottom:10px;
+border-radius:10px;
+border:none;
+}
+
+button{
+background:#22c55e;
+font-weight:bold;
+}
+
+.circuit{
+background:#374151;
+padding:15px;
+border-radius:10px;
+margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>⚡ Plan Électrique Pro</h1>
+
+<div class="card">
+
+<h2>Ajouter un circuit</h2>
+
+<input id="nom" placeholder="Nom du circuit">
+
+<input id="puissance" type="number" placeholder="Puissance en watts">
+
+<button onclick="ajouter()">
+Ajouter
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>Liste des circuits</h2>
+
+<div id="liste"></div>
+
+</div>
+
+</div>
+
+<script>
+
+let circuits=[];
+
+function ajouter(){
+
+const nom=document.getElementById("nom").value;
+
+const puissance=document.getElementById("puissance").value;
+
+circuits.push({
+nom,
+puissance
+});
+
+afficher();
+
+}
+
+function afficher(){
+
+const liste=document.getElementById("liste");
+
+liste.innerHTML="";
+
+circuits.forEach(c=>{
+
+liste.innerHTML+=`
+<div class="circuit">
+
+<b>${c.nom}</b><br>
+
+${c.puissance} W
+
+</div>
+`;
+
+});
+
+}
+
+</script>
+
+</body>
+  </html>
